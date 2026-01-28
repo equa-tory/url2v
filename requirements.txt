@@ -1,0 +1,9 @@
+pyautogui
+time
+sqlite3
+json
+pyperclip
+urllib
+subprocess
+psutil
+dotenv
