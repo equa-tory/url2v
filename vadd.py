@@ -1,3 +1,27 @@
+from dotenv import load_dotenv
+import os
+import sys
+
+# путь к папке с exe или скриптом
+if getattr(sys, 'frozen', False):
+    base_path = os.path.dirname(sys.executable)  # путь к exe
+else:
+    base_path = os.path.dirname(os.path.abspath(__file__))  # путь к скрипту
+
+dotenv_path = os.path.join(base_path, ".env")
+load_dotenv(dotenv_path)  # теперь load_dotenv видит .env рядом с exe
+
+DB_PATH = os.getenv("DB_PATH")
+ROW_ID = int(os.getenv("ROW_ID"))
+V2RAYN_EXE = os.getenv("V2RAYN_EXE")
+TARGET_DOMAIN = os.getenv("TARGET_DOMAIN")
+REFRESH_COUNT = int(os.getenv("REFRESH_COUNT"))
+
+
+
+
+
+
 import pyautogui
 import time
 
@@ -15,9 +39,9 @@ import json
 import pyperclip
 from urllib.parse import urlparse
 
-DB_PATH = r"D:\Programs_D\v2rayN-windows-64\guiConfigs\guiNDB.db"
+#DB_PATH = r"D:\Programs_D\v2rayN-windows-64\guiConfigs\guiNDB.db"
 #ROW_ID = 5478614362507934429
-ROW_ID = 4737289652697104146
+#ROW_ID = 4737289652697104146
 
 def get_root_domain(host):
     parts = host.split(".")
@@ -52,7 +76,7 @@ rules = json.loads(row[0])
 # Ищем правило с chatgpt.com
 target = None
 for rule in rules:
-    if rule.get("Domain") == ["chatgpt.com"] or "chatgpt.com" in rule.get("Domain", []):
+    if rule.get("Domain") == [TARGET_DOMAIN] or TARGET_DOMAIN in rule.get("Domain", []):
         target = rule
         break
 
@@ -89,7 +113,7 @@ import subprocess
 import time
 import psutil
 
-V2RAYN_EXE = r"D:\Programs_D\v2rayN-windows-64\v2rayN.exe"
+#V2RAYN_EXE = r"D:\Programs_D\v2rayN-windows-64\v2rayN.exe"
 
 # убиваем процесс
 subprocess.run(
@@ -111,6 +135,6 @@ for _ in range(20):  # максимум 20*0.5 = 10 секунд ожидани�
     time.sleep(0.5)
 
 # теперь обновляем браузер несколько раз
-for _ in range(3):  # обновляем 3 раза
+for _ in range(REFRESH_COUNT):  # обновляем 3 раза
     pyautogui.hotkey("ctrl", "r")
     time.sleep(1)
